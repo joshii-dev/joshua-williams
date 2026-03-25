@@ -54,7 +54,7 @@
             <input id="email" name="email" type="email" required>
 
             <label for="subject">Subject</label>
-            <input id="subject" name="subject" type="text" placeholder="e.g. Website Inquiry">
+            <input id="subject" name="subject" type="text" placeholder="e.g. Service Inquiry">
 
             <label for="message">Message (required)</label>
             <textarea id="message" name="message" rows="6" required></textarea>
@@ -79,22 +79,29 @@
         const name = form.name.value.trim();
         const fromEmail = form.email.value.trim();
         const subject = form.subject.value.trim() || 'Website Contact';
-        const message = form.message.value.trim();
+        let message = form.message.value.trim();
         if (!name || !fromEmail || !message) {
           feedback.textContent = 'Please fill all required fields.';
           return;
         }
+        // Normalize line endings to CRLF for mail clients
+        message = message.replace(/\r?\n/g, '\r\n');
+
         // Replace with your real recipient email address
         const recipient = 'joshuajawilliams@gmail.com';
-        const body = [
+
+        // Build a plain body string (use CRLF for new lines), then encode once
+        const bodyString = [
           'Name: ' + name,
           'Email: ' + fromEmail,
           '',
           message
-        ].join('%0D%0A');
-        const mailto = 'mailto:' + encodeURIComponent(recipient)
+        ].join('\r\n');
+
+        const mailto = 'mailto:' + recipient
                      + '?subject=' + encodeURIComponent(subject)
-                     + '&body=' + encodeURIComponent(body);
+                     + '&body=' + encodeURIComponent(bodyString);
+
         // Attempt to open mail client
         window.location.href = mailto;
       });
