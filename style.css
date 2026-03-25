@@ -1,0 +1,235 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* HERO SECTION */
+.hero {
+    background: url('https://images.unsplash.com/photo-1518770660439-4636190af475') no-repeat center center/cover;
+    height: 100vh;
+    position: relative;
+}
+
+.portrait-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%; /* makes it round */
+    object-fit: cover;
+    border: 3px solid #0077cc;
+    margin-top: 20px;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.title {
+    color: #00c3ff;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.tagline {
+    margin-top: 15px;
+    font-size: 1.1rem;
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    color: #0077cc;
+}
+
+/* ABOUT */
+.about p {
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* SKILLS */
+.skill-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: #0077cc;
+    color: white;
+}
+
+/* CONTACT */
+.contact {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 1.5rem;
+    background: #f8fbff;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(12, 24, 40, 0.06);
+    color: #0f1724;
+}
+
+.contact h2 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-size: 1.6rem;
+}
+
+.contact p {
+    margin-bottom: 1rem;
+    color: #334155;
+}
+
+/* Form layout */
+.contact-form {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+}
+
+/* Labels and fields */
+.contact-form label {
+    font-size: 0.9rem;
+    color: #0f1724;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #d6e0ef;
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    color: #0b1220;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+/* Place name and email side-by-side on larger screens */
+#name,
+#email {
+    grid-column: span 1;
+}
+
+/* Make subject, message, button span full width */
+#subject,
+#message,
+button,
+#contact-feedback {
+    grid-column: 1 / -1;
+}
+
+/* Textarea tweaks */
+#message {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Button */
+.contact-form button {
+    padding: 0.7rem 1rem;
+    background: #0b63ff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    justify-self: start;
+    box-shadow: 0 6px 14px rgba(11, 99, 255, 0.12);
+}
+
+.contact-form button:hover,
+.contact-form button:focus {
+    background: #084fd6;
+    outline: none;
+    transform: translateY(-1px);
+}
+
+/* Feedback */
+#contact-feedback {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    color: #b44;
+}
+
+/* Focus states for accessibility */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #7aa7ff;
+    box-shadow: 0 0 0 4px rgba(122, 167, 255, 0.12);
+    outline: none;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .contact {
+        padding: 1rem;
+        margin: 1.5rem 1rem;
+    }
+    .contact-form {
+        grid-template-columns: 1fr;
+    }
+    #name,
+    #email,
+    #subject,
+    #message,
+    button,
+    #contact-feedback {
+        grid-column: 1 / -1;
+    }
+    .contact-form button {
+        width: 100%;
+        justify-self: stretch;
+    }
+}
+
+/* FOOTER */
+footer {
+    background: #fff;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #ddd;
+}

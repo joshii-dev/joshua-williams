@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joshua Williams | IT Specialist</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="overlay">
+            <img src="joshua.jpg" alt="Joshua Williams" class="portrait-pic">
+            <h1>Joshua Williams</h1>
+            <p class="title">IT Specialist</p>
+            <p class="tagline">Delivering reliable IT solutions and solving real-world problems.</p>
+        </div>
+    </header>
+
+    <!-- About -->
+    <section class="about">
+        <h2>About Me</h2>
+        <p>
+            I am an IT Specialist with a background in Management Information Systems and hands-on experience in technical support, networking, and system maintenance. I currently work in a fast-paced hotel environment where I troubleshoot hardware and software issues, maintain network systems, and ensure smooth day-to-day IT operations.
+            <br><br>
+            I am passionate about technology and continuously improving my skills in web development, networking, and telecommunications. I take pride in solving problems efficiently and delivering reliable technical solutions.
+        </p>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills">
+        <h2>Skills</h2>
+        <div class="skill-container">
+            <div class="card">Web Development</div>
+            <div class="card">Networking</div>
+            <div class="card">Telecommunications</div>
+            <div class="card">Technical Support</div>
+            <div class="card">System Troubleshooting</div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+-    <section class="contact">
+        <h2>Contact</h2>
+        <p>📱 Phone / WhatsApp: 18765234992</p>
+
+        <!-- Contact form: submits via mailto: using JavaScript -->
+        <form id="contact-form" class="contact-form" aria-label="Contact form">
+            <label for="name">Name (required)</label>
+            <input id="name" name="name" type="text" required>
+
+            <label for="email">Your Email (required)</label>
+            <input id="email" name="email" type="email" required>
+
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text" placeholder="e.g. Website Inquiry">
+
+            <label for="message">Message (required)</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+
+            <button type="submit">Send Email</button>
+            <p id="contact-feedback" aria-live="polite" style="margin-top:.5rem"></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Joshua Williams</p>
+    </footer>
+    
+    <script>
+    // Simple client-side handler that opens the user's email client via mailto:
+    (function () {
+      const form = document.getElementById('contact-form');
+      const feedback = document.getElementById('contact-feedback');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        feedback.textContent = '';
+        const name = form.name.value.trim();
+        const fromEmail = form.email.value.trim();
+        const subject = form.subject.value.trim() || 'Website Contact';
+        const message = form.message.value.trim();
+        if (!name || !fromEmail || !message) {
+          feedback.textContent = 'Please fill all required fields.';
+          return;
+        }
+        // Replace with your real recipient email address
+        const recipient = 'joshuajawilliams@gmail.com';
+        const body = [
+          'Name: ' + name,
+          'Email: ' + fromEmail,
+          '',
+          message
+        ].join('%0D%0A');
+        const mailto = 'mailto:' + encodeURIComponent(recipient)
+                     + '?subject=' + encodeURIComponent(subject)
+                     + '&body=' + encodeURIComponent(body);
+        // Attempt to open mail client
+        window.location.href = mailto;
+      });
+    })();
+    </script>
+
+    
+
+</body>
+</html>
